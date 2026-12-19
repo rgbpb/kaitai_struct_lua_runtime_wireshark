@@ -400,7 +400,7 @@ function KaitaiStream.bytes_terminate_multi(src, term, include_term)
     for i = 1, #src, unit_size do
         if src:sub(i, i + unit_size - 1) == term then
             if include_term then
-                local i = i + unit_size
+                return src:sub(1, i + unit_size - 1)
             end
             return src:sub(1, i - 1)
         end
